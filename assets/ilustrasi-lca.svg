@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="t">
+  <title id="t">Ilustrasi siklus hidup produk: bahan baku, produksi, produk, dan daur ulang</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9 z" fill="#1F6E4E"/>
+    </marker>
+  </defs>
+  <rect width="400" height="400" fill="#EEF4F6"/>
+  <circle cx="318" cy="66" r="52" fill="#F8C800" opacity=".3"/>
+  <rect x="0" y="344" width="400" height="56" fill="#D6E3E8"/>
+  <ellipse cx="200" cy="346" rx="130" ry="8" fill="#184358" opacity=".1"/>
+  <g fill="none" stroke="#1F6E4E" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)">
+    <path d="M232 86 A106 106 0 0 1 292 150"/>
+    <path d="M296 232 A106 106 0 0 1 236 290"/>
+    <path d="M164 294 A106 106 0 0 1 104 232"/>
+    <path d="M104 150 A106 106 0 0 1 164 88"/>
+  </g>
+  <circle cx="200" cy="190" r="56" fill="#fff"/>
+  <path d="M200 228 C170 214 166 178 196 150 C214 136 236 138 244 140 C246 170 236 214 200 228 Z" fill="#1F6E4E"/>
+  <path d="M202 222 C206 196 216 172 236 148" fill="none" stroke="#9FD3B4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M206 196 l16 -4 M210 180 l14 -6" stroke="#9FD3B4" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(200 72)">
+    <circle r="38" fill="#fff" stroke="#D6E3E8" stroke-width="3"/>
+    <path d="M-22 16 L-12 -6 L-2 6 L8 -14 L22 16 Z" fill="#8A9AA3"/>
+    <path d="M-12 -6 L-6 4 L-2 6 Z M8 -14 L13 -2 L22 16 L14 16 Z" fill="#6F7F88"/>
+    <circle cx="-14" cy="12" r="4" fill="#D9A62E"/>
+  </g>
+  <g transform="translate(316 190)">
+    <circle r="38" fill="#fff" stroke="#D6E3E8" stroke-width="3"/>
+    <path d="M-22 18 V-2 L-12 -10 V-2 L-2 -10 V-2 L8 -10 V18 Z" fill="#184358"/>
+    <rect x="10" y="-22" width="9" height="40" fill="#184358"/>
+    <rect x="-16" y="6" width="6" height="6" fill="#F8C800"/>
+    <rect x="-4" y="6" width="6" height="6" fill="#F8C800"/>
+    <circle cx="18" cy="-28" r="5" fill="#B7C6CD"/>
+    <circle cx="25" cy="-33" r="4" fill="#C9D6DC"/>
+  </g>
+  <g transform="translate(200 308)">
+    <circle r="38" fill="#fff" stroke="#D6E3E8" stroke-width="3"/>
+    <rect x="-20" y="-14" width="40" height="32" rx="3" fill="#D9A62E"/>
+    <rect x="-20" y="-14" width="40" height="8" rx="3" fill="#C48F1F"/>
+    <rect x="-4" y="-14" width="8" height="32" fill="#E9C46A"/>
+  </g>
+  <g transform="translate(84 190)">
+    <circle r="38" fill="#fff" stroke="#D6E3E8" stroke-width="3"/>
+    <g fill="none" stroke="#1F6E4E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-15 -4 A16 16 0 0 1 12 -12"/>
+      <path d="M6 -18 L13 -12 L5 -6"/>
+      <path d="M15 4 A16 16 0 0 1 -12 12"/>
+      <path d="M-6 18 L-13 12 L-5 6"/>
+    </g>
+  </g>
+  <g transform="translate(118 112)">
+    <path d="M-16 6 a10 10 0 0 1 4 -18 a13 13 0 0 1 24 2 a9 9 0 0 1 4 16 z" fill="#fff" stroke="#B7C6CD" stroke-width="2.5"/>
+    <text x="1" y="2" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="11" font-weight="800" fill="#566078">CO₂</text>
+  </g>
+</svg>
