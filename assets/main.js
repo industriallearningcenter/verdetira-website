@@ -17,8 +17,35 @@
     var d = el.getAttribute('data-end');
     if (d && new Date(d + 'T23:59:59') < today) el.classList.add('hide');
   });
-  var agSec = document.getElementById('agenda');
-  if (agSec && !agSec.querySelector('.ag:not(.hide)')) agSec.classList.add('hide');
+  // panggung hero: video profil + agenda
+  var stage = document.querySelector('.hero-stage');
+  if (stage) {
+    var slides = [].slice.call(stage.querySelectorAll('.stage-slide'));
+    var dots = [].slice.call(stage.querySelectorAll('.stage-dot'));
+    slides.forEach(function (sl, i) { if (sl.classList.contains('hide')) { sl.classList.add('gone'); if (dots[i]) dots[i].style.display = 'none'; } });
+    var live = slides.filter(function (sl) { return !sl.classList.contains('gone'); });
+    var nav = stage.querySelector('.stage-nav');
+    if (live.length < 2 && nav) nav.style.display = 'none';
+    var vid = stage.querySelector('video');
+    var cur = 0;
+    var show = function (n) {
+      if (!live.length) return;
+      cur = (n + live.length) % live.length;
+      slides.forEach(function (sl) { sl.classList.remove('on'); });
+      live[cur].classList.add('on');
+      var idx = slides.indexOf(live[cur]);
+      dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+      if (vid) { if (idx === 0) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } else vid.pause(); }
+    };
+    stage.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { show(cur + (+b.getAttribute('data-step'))); }); });
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { show(live.indexOf(slides[i])); }); });
+    document.querySelectorAll('.hero-pill').forEach(function (p) {
+      p.addEventListener('click', function () {
+        show(live.indexOf(slides[+p.getAttribute('data-goto')]));
+        if (window.innerWidth < 900) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  }
   // pita pengumuman bisa ditutup
   var promo = document.querySelector('.promo');
   if (promo) {

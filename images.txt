@@ -1,5 +1,4 @@
 # berkas sumber (diunduh otomatis oleh workflow 'Ambil gambar website')
-img/agenda-workshop-ergonomi.jpg https://images.unsplash.com/photo-1556216607-691819089c19?w=1400&q=80&fm=jpg
 img/artikel-apa-itu-audit-energi.jpg https://framerusercontent.com/images/TeuG4lQG8nfEU0cA6C8hZmQk.jpg?scale-down-to=1600
 img/artikel-bising-di-tempat-kerja-kenapa-telinga-perlu-dilindungi.jpg https://framerusercontent.com/images/93p8iSuNuCuJ0itsJAe8y74Hns.jpg?scale-down-to=1600
 img/artikel-ergonomi-bukan-sekadar-kursi-dan-meja.jpg https://framerusercontent.com/images/Nl3voXanrmeOzVYR2EwwyuO00.jpg?scale-down-to=1600
