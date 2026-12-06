@@ -37,10 +37,35 @@
       dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
       if (vid) { if (idx === 0) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } else vid.pause(); }
     };
-    stage.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { show(cur + (+b.getAttribute('data-step'))); }); });
-    dots.forEach(function (d, i) { d.addEventListener('click', function () { show(live.indexOf(slides[i])); }); });
+    // geser otomatis: video 14 detik, agenda 8 detik; berhenti kalau pengunjung memilih sendiri
+    var auto = live.length > 1 && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var timer = null, paused = false;
+    var dur = function () { return slides.indexOf(live[cur]) === 0 ? 14000 : 8000; };
+    var arm = function () {
+      clearTimeout(timer);
+      if (!auto) { stage.classList.remove('autoplay'); return; }
+      stage.classList.add('autoplay');
+      stage.style.setProperty('--slide-dur', dur() + 'ms');
+      dots.forEach(function (d) { d.classList.remove('run'); void d.offsetWidth; });
+      if (paused || document.hidden) { stage.classList.add('paused'); return; }
+      stage.classList.remove('paused');
+      var d = dots[slides.indexOf(live[cur])]; if (d) d.classList.add('run');
+      timer = setTimeout(function () { show(cur + 1); arm(); }, dur());
+    };
+    var stopAuto = function () { auto = false; arm(); };
+    stage.addEventListener('mouseenter', function () { paused = true; arm(); });
+    stage.addEventListener('mouseleave', function () { paused = false; arm(); });
+    stage.addEventListener('focusin', function () { paused = true; arm(); });
+    stage.addEventListener('focusout', function () { paused = false; arm(); });
+    document.addEventListener('visibilitychange', arm);
+    var mb = stage.querySelector('.music-btn'); if (mb) mb.addEventListener('click', stopAuto);
+    if (vid) vid.addEventListener('seeking', stopAuto);
+    stage.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { stopAuto(); show(cur + (+b.getAttribute('data-step'))); }); });
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { stopAuto(); show(live.indexOf(slides[i])); }); });
+    arm();
     document.querySelectorAll('.hero-pill').forEach(function (p) {
       p.addEventListener('click', function () {
+        stopAuto();
         show(live.indexOf(slides[+p.getAttribute('data-goto')]));
         if (window.innerWidth < 900) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });

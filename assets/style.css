@@ -334,7 +334,13 @@ h1,h2,h3,h4{font-family:var(--display);color:var(--ink);line-height:1.12;letter-
 .stage-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
 .stage-dots{display:flex;gap:8px}
 .stage-dot{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer;transition:width .25s,background .25s}
+.stage-dot{position:relative;overflow:hidden}
 .stage-dot.on{width:28px;background:var(--yellow)}
+.autoplay .stage-dot.on{background:rgba(255,255,255,.35)}
+.autoplay .stage-dot.on::after{content:"";position:absolute;inset:0;background:var(--yellow);border-radius:inherit;transform-origin:left;transform:scaleX(1)}
+.autoplay .stage-dot.on.run::after{animation:dotfill var(--slide-dur,8s) linear forwards}
+.autoplay.paused .stage-dot.on::after{transform:scaleX(1)}
+@keyframes dotfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .stage-arrow{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer}
 .stage-arrow svg{width:16px;height:16px}
 .stage-arrow[data-step="-1"] svg{transform:rotate(180deg)}
