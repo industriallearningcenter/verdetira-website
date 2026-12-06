@@ -1,0 +1,76 @@
+(function () {
+  // menu HP
+  var burger = document.querySelector('.burger'), mnav = document.querySelector('.mnav');
+  if (burger && mnav) {
+    burger.addEventListener('click', function () {
+      var open = mnav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mnav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { mnav.classList.remove('open'); }); });
+  }
+
+  // slider geser
+  document.querySelectorAll('.slider').forEach(function (s) {
+    var track = s.querySelector('.track');
+    var step = function () { var c = track.children[0]; return c ? c.getBoundingClientRect().width + 20 : 320; };
+    var prev = s.querySelector('[data-prev]'), next = s.querySelector('[data-next]');
+    if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var item = b.closest('.faq-item'), open = !item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function (o) { o.classList.remove('open'); o.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); });
+      if (open) { item.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  // muncul saat digulir
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+  } else rv.forEach(function (el) { el.classList.add('in'); });
+
+  // partikel latar hero
+  var bg = document.querySelector('.hero-bg');
+  if (bg) {
+    var seed = 7, r = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    var colors = ['#D9A62E', '#6FC984', '#5BC5E0', '#FFFFFF'];
+    var h = bg.getBoundingClientRect().height || 700;
+    for (var i = 0; i < 30; i++) {
+      var p = document.createElement('span'), size = 2 + r() * 4;
+      p.className = 'hero-p';
+      p.style.cssText = 'left:' + (r() * 100) + '%;width:' + size + 'px;height:' + size + 'px;background:' + colors[Math.floor(r() * 4)] + ';animation-duration:' + (12 + r() * 14) + 's;animation-delay:' + (-r() * 26) + 's;--o:' + (0.25 + r() * 0.35) + ';--dy:' + (-(h + 40)) + 'px';
+      bg.appendChild(p);
+    }
+  }
+
+  // formulir konsultasi (Web3Forms)
+  var form = document.getElementById('form-konsultasi');
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var msg = form.querySelector('.form-msg'), btn = form.querySelector('button[type=submit]');
+      msg.className = 'form-msg'; msg.textContent = '';
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var data = {};
+      new FormData(form).forEach(function (v, k) { data[k] = v; });
+      if (data.botcheck) return;
+      data.access_key = form.getAttribute('data-key');
+      data.subject = 'Permintaan konsultasi baru dari website Verdetira';
+      data.from_name = 'Website Verdetira';
+      btn.disabled = true; btn.textContent = 'Mengirim...';
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && j.success) { form.reset(); msg.className = 'form-msg ok'; msg.textContent = 'Terima kasih, pesan Anda sudah kami terima. Kami membalas dalam 1 sampai 2 hari kerja.'; }
+          else throw new Error('gagal');
+        })
+        .catch(function () { msg.className = 'form-msg err'; msg.textContent = 'Pesan belum terkirim. Silakan coba lagi atau hubungi kami lewat WhatsApp 0881-0801-51401.'; })
+        .then(function () { btn.disabled = false; btn.textContent = 'Kirim permintaan'; });
+    });
+  }
+})();
