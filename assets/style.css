@@ -291,3 +291,40 @@ h1,h2,h3,h4{font-family:var(--display);color:var(--ink);line-height:1.12;letter-
   .wa-float{padding:14px}
   .article{padding:40px 20px 72px}
 }
+
+/* pita pengumuman */
+.promo{background:var(--yellow);color:var(--navy)}
+.promo .wrap{display:flex;align-items:center;gap:14px;min-height:44px;padding-top:8px;padding-bottom:8px;font-size:14px}
+.promo p{margin:0;flex:1;min-width:0;color:var(--navy)}
+.promo-tag{background:var(--navy);color:#fff;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.promo-cta{font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;color:var(--navy)}
+.promo-x{background:none;border:0;font-size:22px;line-height:1;color:var(--navy);cursor:pointer;padding:2px 4px;opacity:.7}
+.promo-x:hover{opacity:1}
+.promo.hide,.ag.hide{display:none}
+
+/* kartu agenda mendatang */
+.ag{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center;background:#fff;border:1px solid var(--line);border-left:6px solid var(--mustard);border-radius:var(--radius);padding:22px;margin-bottom:36px}
+.ag-vis img{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:12px;background:var(--paper)}
+.ag-art{aspect-ratio:1/1;border-radius:12px;background:var(--navy);display:flex;flex-direction:column;justify-content:flex-end;padding:26px;position:relative;overflow:hidden}
+.ag-art::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:28px solid var(--yellow);top:-70px;right:-70px;opacity:.9}
+.ag-art::after{content:"";position:absolute;width:90px;height:90px;border-radius:24px;background:var(--green);top:70px;left:26px;transform:rotate(12deg)}
+.ag-art span{position:relative;color:#fff;font-family:var(--display);font-weight:800;font-size:40px;line-height:1.05}
+.ag-art span+span{color:var(--yellow)}
+.ag-body{min-width:0}
+.ag-tag{display:inline-block;font-size:13px;font-weight:700;color:var(--green);margin-bottom:8px}
+.ag h3{font-size:28px}
+.ag-body>p{margin-top:10px;max-width:560px}
+.ag-meta{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 22px;padding-top:16px;border-top:2px solid var(--mustard)}
+.ag-meta dt{font-size:13px;color:var(--text)}
+.ag-meta dd{margin:2px 0 0;font-weight:700;color:var(--ink);font-size:15px}
+@media (max-width:760px){
+  .ag{grid-template-columns:1fr;gap:20px;padding:18px}
+  .ag-art{aspect-ratio:16/9}
+  .ag-art span{font-size:34px}
+  .ag h3{font-size:24px}
+  .promo .wrap{flex-wrap:wrap;gap:6px 10px;font-size:13px}
+  .promo p{flex-basis:calc(100% - 40px);order:2}
+  .promo-tag{order:1}
+  .promo-x{order:1;margin-left:auto}
+  .promo-cta{order:3}
+}

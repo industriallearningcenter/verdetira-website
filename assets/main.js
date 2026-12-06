@@ -3,10 +3,30 @@
   var burger = document.querySelector('.burger'), mnav = document.querySelector('.mnav');
   if (burger && mnav) {
     burger.addEventListener('click', function () {
+      var top = document.querySelector('.top');
+      if (top) mnav.style.top = Math.max(0, top.getBoundingClientRect().bottom) + 'px';
       var open = mnav.classList.toggle('open');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     mnav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { mnav.classList.remove('open'); }); });
+  }
+
+  // agenda: sembunyikan otomatis setelah tanggal acara lewat
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  document.querySelectorAll('[data-end]').forEach(function (el) {
+    var d = el.getAttribute('data-end');
+    if (d && new Date(d + 'T23:59:59') < today) el.classList.add('hide');
+  });
+  // pita pengumuman bisa ditutup
+  var promo = document.querySelector('.promo');
+  if (promo) {
+    var key = 'promo-tutup-' + promo.getAttribute('data-id');
+    try { if (sessionStorage.getItem(key)) promo.classList.add('hide'); } catch (e) {}
+    var x = promo.querySelector('.promo-x');
+    if (x) x.addEventListener('click', function () {
+      promo.classList.add('hide');
+      try { sessionStorage.setItem(key, '1'); } catch (e) {}
+    });
   }
 
   // slider geser
