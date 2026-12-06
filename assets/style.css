@@ -303,8 +303,12 @@ h1,h2,h3,h4{font-family:var(--display);color:var(--ink);line-height:1.12;letter-
 .promo.hide,.ag.hide{display:none}
 
 /* kartu agenda mendatang */
-.ag{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center;background:#fff;border:1px solid var(--line);border-left:6px solid var(--mustard);border-radius:var(--radius);padding:22px;margin-bottom:36px}
-.ag-vis img{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:12px;background:var(--paper)}
+.ag{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:40px;align-items:center;background:#fff;border:1px solid var(--line);border-left:6px solid var(--mustard);border-radius:var(--radius);padding:22px;width:100%}
+.agenda-track{gap:24px}
+.agenda-track>.ag{flex:0 0 100%}
+.ag-vis{position:relative}
+.ag-vis img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 40%;border-radius:12px;background:var(--paper)}
+.ag-badge{position:absolute;left:16px;top:16px;background:var(--yellow);color:var(--navy);font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
 .ag-art{aspect-ratio:1/1;border-radius:12px;background:var(--navy);display:flex;flex-direction:column;justify-content:flex-end;padding:26px;position:relative;overflow:hidden}
 .ag-art::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:28px solid var(--yellow);top:-70px;right:-70px;opacity:.9}
 .ag-art::after{content:"";position:absolute;width:90px;height:90px;border-radius:24px;background:var(--green);top:70px;left:26px;transform:rotate(12deg)}
@@ -318,7 +322,8 @@ h1,h2,h3,h4{font-family:var(--display);color:var(--ink);line-height:1.12;letter-
 .ag-meta dt{font-size:13px;color:var(--text)}
 .ag-meta dd{margin:2px 0 0;font-weight:700;color:var(--ink);font-size:15px}
 @media (max-width:760px){
-  .ag{grid-template-columns:1fr;gap:20px;padding:18px}
+  .ag{grid-template-columns:1fr;gap:20px;padding:16px}
+  .ag-vis img{aspect-ratio:16/11}
   .ag-art{aspect-ratio:16/9}
   .ag-art span{font-size:34px}
   .ag h3{font-size:24px}
@@ -328,3 +333,4 @@ h1,h2,h3,h4{font-family:var(--display);color:var(--ink);line-height:1.12;letter-
   .promo-x{order:1;margin-left:auto}
   .promo-cta{order:3}
 }
+.agenda-sec.hide{display:none}

@@ -17,6 +17,8 @@
     var d = el.getAttribute('data-end');
     if (d && new Date(d + 'T23:59:59') < today) el.classList.add('hide');
   });
+  var agSec = document.getElementById('agenda');
+  if (agSec && !agSec.querySelector('.ag:not(.hide)')) agSec.classList.add('hide');
   // pita pengumuman bisa ditutup
   var promo = document.querySelector('.promo');
   if (promo) {
