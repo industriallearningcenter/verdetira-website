@@ -140,7 +140,9 @@
       fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
-          if (j && j.success) { form.reset(); msg.className = 'form-msg ok'; msg.textContent = 'Terima kasih, pesan Anda sudah kami terima. Kami membalas dalam 1 sampai 2 hari kerja.'; }
+          if (j && j.success) {
+            try { document.dispatchEvent(new CustomEvent('vdt:form-terkirim', { detail: { kebutuhan: data.Kebutuhan || '' } })); } catch (e) {}
+            form.reset(); msg.className = 'form-msg ok'; msg.textContent = 'Terima kasih, pesan Anda sudah kami terima. Kami membalas dalam 1 sampai 2 hari kerja.'; }
           else throw new Error('gagal');
         })
         .catch(function () { msg.className = 'form-msg err'; msg.textContent = 'Pesan belum terkirim. Silakan coba lagi atau hubungi kami lewat WhatsApp 0881-0801-51401.'; })
