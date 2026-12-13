@@ -145,7 +145,7 @@
             form.reset(); msg.className = 'form-msg ok'; msg.textContent = 'Terima kasih, pesan Anda sudah kami terima. Kami membalas dalam 1 sampai 2 hari kerja.'; }
           else throw new Error('gagal');
         })
-        .catch(function () { msg.className = 'form-msg err'; msg.textContent = 'Pesan belum terkirim. Silakan coba lagi atau hubungi kami lewat WhatsApp 0881-0801-51401.'; })
+        .catch(function () { msg.className = 'form-msg err'; msg.textContent = 'Pesan belum terkirim. Silakan coba lagi atau hubungi kami lewat WhatsApp 0881-0801-51401 atau 0858-4278-1111.'; })
         .then(function () { btn.disabled = false; btn.textContent = 'Kirim permintaan'; });
     });
   }

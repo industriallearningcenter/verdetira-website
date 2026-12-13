@@ -239,6 +239,7 @@ h1,h2,h3,h4{font-family:var(--display);color:var(--ink);line-height:1.15;letter-
 .channels div{display:grid;grid-template-columns:140px 1fr;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
 .channels span{color:var(--text)}
 .channels a{color:var(--ink);font-weight:700;word-break:break-word}
+.channels .ch-multi{display:flex;flex-direction:column;gap:6px;margin:0}
 .form-card{background:#fff;border-radius:24px;padding:32px;border:1px solid var(--line);box-shadow:0 24px 50px -36px rgba(24,67,88,.4)}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
