@@ -414,3 +414,9 @@ h1,h2,h3,h4{font-family:var(--display);color:var(--ink);line-height:1.15;letter-
 .why p{font-size:15px;margin-top:8px}
 @media (max-width:900px){.why-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.why-grid{grid-template-columns:1fr}}
+
+/* agenda dengan poster resmi */
+.hag-poster{background:#1B4A63;display:flex;align-items:center;justify-content:center}
+.hag-poster a{display:block;width:100%;height:100%}
+.hag-poster img{width:100%;height:100%;object-fit:contain;object-position:center}
+@media (max-width:760px){.hag-poster{aspect-ratio:3/4}.hag-poster img{object-position:center}}
