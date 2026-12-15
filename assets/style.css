@@ -521,8 +521,8 @@ body.ada-topik .foot{padding-bottom:120px}
 .ck-chip input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
 .ck-chip input:focus-visible+span{outline:3px solid var(--mustard);outline-offset:2px}
 .ck-f{margin-bottom:16px}
-.ck-f select{width:100%;background:#fff;font:16px var(--body);color:var(--ink);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;outline:none}
-.ck-f select:focus{border-color:var(--teal)}
+.ck-f input{width:100%;font:16px var(--body);color:var(--ink);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;outline:none}
+.ck-f input:focus{border-color:var(--teal)}
 .page-head .ck-hasil{font-size:14.5px;line-height:1.55;color:var(--ink);background:var(--paper);border-radius:12px;padding:12px 14px;margin:0 0 14px}
 .ck-hasil[hidden]{display:none}
 .ck-go{width:100%}
@@ -535,12 +535,6 @@ body.ada-topik .foot{padding-bottom:120px}
 .ck-band p{margin-top:8px}
 .ck-band .btn{flex:0 0 auto}
 .fk-h{font-size:21px;margin-bottom:18px}
-.wl{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
-.wl h3{font-size:21px}
-.wl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:16px}
-.wl-grid b{color:var(--green);font-size:15px}
-.wl-grid p{color:var(--ink);font-size:16px;margin-top:4px}
-@media (max-width:680px){.wl-grid{grid-template-columns:1fr;gap:16px}}
 #keunggulan.paper .why{background:#fff}
 .lead.lp-lead{max-width:820px}
 .lp-lead b{color:var(--ink)}

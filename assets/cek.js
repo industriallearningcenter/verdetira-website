@@ -12,9 +12,7 @@
   function nilai(n) { var e = kotak.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ''; }
   function perbarui() {
     var j = nilai('ck-jenis'), l = lok.value.trim(), st = nilai('ck-status');
-    var luar = l.indexOf('Di luar daftar') === 0;
-    hasil.hidden = !st && !luar;
-    hasil.textContent = [TEKS[st] || '', luar ? 'Lokasi Anda di luar wilayah utama kami. Tulis kotanya di pesan WhatsApp, kami kabari dulu apakah bisa ditangani.' : ''].filter(Boolean).join(' ');
+    hasil.hidden = !st; hasil.textContent = TEKS[st] || '';
     document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) {
       try {
         var u = new URL(a.href), t = u.searchParams.get('text') || '';
@@ -24,7 +22,7 @@
         a.href = u.origin + u.pathname + '?text=' + encodeURIComponent(t);
       } catch (e) {}
     });
-    var ringkas = [j, luar ? '' : l].filter(Boolean).join(', ');
+    var ringkas = [j, l].filter(Boolean).join(', ');
     if (pesan && (!pesan.value || pesan.value === terakhir)) { pesan.value = ringkas; terakhir = ringkas; }
   }
   // sembunyikan tombol mengambang saat tombol utama atau formulir sedang terlihat
