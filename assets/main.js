@@ -136,7 +136,7 @@
       data.access_key = form.getAttribute('data-key');
       data.subject = 'Permintaan konsultasi baru dari website Verdetira';
       data.from_name = 'Website Verdetira';
-      btn.disabled = true; btn.textContent = 'Mengirim...';
+      var label = btn.textContent; btn.disabled = true; btn.textContent = 'Mengirim...';
       fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
@@ -146,7 +146,7 @@
           else throw new Error('gagal');
         })
         .catch(function () { msg.className = 'form-msg err'; msg.textContent = 'Pesan belum terkirim. Silakan coba lagi atau hubungi kami lewat WhatsApp 0881-0801-51401 atau 0858-4278-1111.'; })
-        .then(function () { btn.disabled = false; btn.textContent = 'Kirim permintaan'; });
+        .then(function () { btn.disabled = false; btn.textContent = label; });
     });
   }
 })();
