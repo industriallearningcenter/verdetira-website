@@ -3,10 +3,10 @@
    tidak ada skrip Google yang dimuat; peristiwa tetap dicatat di dataLayer. */
 (function () {
   var CFG = {
-    ga4: '',          // contoh: 'G-XXXXXXXXXX'
-    ads: '',          // contoh: 'AW-123456789'
-    labelWhatsApp: '',// label konversi "Klik WhatsApp", contoh: 'AbCdEfGhIj'
-    labelForm: ''     // label konversi "Formulir terkirim"
+    ga4: '',                               // contoh: 'G-XXXXXXXXXX'
+    ads: 'AW-18627372864',                 // akun Google Ads Verdetira
+    labelWhatsApp: 'gLK0CMWs6cwdEMDOnLJF', // konversi "Klik WhatsApp" (kategori Kontak)
+    labelForm: '841gCOL688kdEMDOnLJF'      // konversi "Mengirim formulir lead"
   };
 
   window.dataLayer = window.dataLayer || [];
@@ -29,8 +29,9 @@
     params.halaman = location.pathname;
     window.dataLayer.push({ event: name, halaman: params.halaman });
     if (!first) return;
+    params.transport_type = 'beacon';
     window.gtag('event', name, params);
-    if (CFG.ads && label) window.gtag('event', 'conversion', { send_to: CFG.ads + '/' + label });
+    if (CFG.ads && label) window.gtag('event', 'conversion', { send_to: CFG.ads + '/' + label, value: 1.0, currency: 'IDR', transport_type: 'beacon' });
   }
 
   // Pengunjung dari Google: tandai pesan WhatsApp agar admin tahu sumbernya
