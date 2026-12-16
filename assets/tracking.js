@@ -52,8 +52,10 @@
         var base = a.href.split('?')[0];
         var t = new URL(a.href).searchParams.get('text') || '';
         if (t.indexOf('menemukan Anda di Google') !== -1) return;
+        var satu = /^Halo Verdetira, saya ingin /;
         var re = /^Halo Verdetira,\s*(saya dari halaman [^.]*\.\s*)?/;
-        t = re.test(t)
+        if (satu.test(t)) t = t.replace(satu, 'Halo Verdetira, saya menemukan Anda di Google dan ingin ');
+        else t = re.test(t)
           ? t.replace(re, 'Halo Verdetira, saya menemukan Anda di Google. ')
           : 'Saya menemukan Anda di Google. ' + t;
         a.href = base + '?text=' + encodeURIComponent(t);

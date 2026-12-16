@@ -15,10 +15,13 @@
     hasil.hidden = !st; hasil.textContent = TEKS[st] || '';
     document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) {
       try {
-        var u = new URL(a.href), t = u.searchParams.get('text') || '';
-        t = t.replace(/(^|\n)Jenis usaha: [^\n]*/, function (m, p) { return p + 'Jenis usaha: ' + j; })
-             .replace(/(^|\n)Lokasi: [^\n]*/, function (m, p) { return p + 'Lokasi: ' + l; })
-             .replace(/(^|\n)Status: [^\n]*/, function (m, p) { return p + 'Status: ' + st; });
+        var u = new URL(a.href);
+        // kalimat sapaan asli disimpan sekali; jawaban cek hanya ditambahkan kalau diisi
+        if (a.dataset.waDasar === undefined) a.dataset.waDasar = (u.searchParams.get('text') || '').split('\n')[0];
+        var t = a.dataset.waDasar;
+        if (j) t += '\nJenis usaha: ' + j;
+        if (l) t += '\nLokasi: ' + l;
+        if (st) t += '\nStatus: ' + st;
         a.href = u.origin + u.pathname + '?text=' + encodeURIComponent(t);
       } catch (e) {}
     });
